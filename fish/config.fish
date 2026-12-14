@@ -4,8 +4,8 @@ if status is-interactive
     # Disable the default greeting
     set -g fish_greeting    
 
-    # Show fortune instead
-    fortune
+    # Show fortune instead, inclued my personal quotes 
+    fortune 15% ~/.config/fortune/myquotes /usr/share/games/fortune
 
     # Enable Vim-style key bindings
     fish_vi_key_bindings   
