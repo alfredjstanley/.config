@@ -198,33 +198,33 @@ require("lazy").setup({
                     lualine_y = { {
                         -- update battery_percentage
                         function()
-                            local handle = io.popen("cat /sys/class/power_supply/BAT0/capacity 2>/dev/null")
-                            if not handle then
-                                return "NO BAT"
-                            end
+                            local handle = io.popen("pmset -g batt 2>/dev/null")
 
-                            local capacity = handle:read("*a"):gsub("%s+", "")
+                            local output = handle:read("*a")
                             handle:close()
 
-                            battery_percentage = tonumber(capacity)
-                            return battery_percentage
+
+                            battery_percentage = tonumber(output:match("(%d+)%%"))
+                            return battery_percentage or "NO BAT"
                         end,
 
                         -- read battery_percentage
                         color = function()
+                            -- When Lualine initializes, it can call the color() function 
+                            -- before the battery component's main function executes.
                             if not battery_percentage then
-                                return { fg = "#ffffff", bg = "#b8bb26" }
+                                return { fg = "#ffffff", bg = "#665c54" }
                             end
 
-                            if battery_percentage < 30 then
-                                return { fg = "#1d2021", bg = "#fb4934" }
-                            elseif battery_percentage < 36 then
-                                return { fg = "#1d2021", bg = "#fe8019" }
-                            elseif battery_percentage > 96 then
-                                return { fg = "#1d2021", bg = "#fb4934" }
-                            end
+                            local bg = battery_percentage >= 97 and "#83a598"
+                                or battery_percentage >= 90 and "#8ec07c"
+                                or battery_percentage >= 75 and "#b8bb26"
+                                or battery_percentage >= 50 and "#98971a"
+                                or battery_percentage >= 35 and "#fabd2f"
+                                or battery_percentage >= 20 and "#fe8019"
+                                or "#fb4934"
 
-                            return nil
+                            return { fg = "#1d2021", bg = bg }
                         end
 
                     } },

@@ -5,7 +5,7 @@ if status is-interactive
     set -g fish_greeting    
 
     # Show fortune instead, inclued my personal quotes 
-    fortune 15% ~/.config/fortune/myquotes /usr/share/games/fortune
+    /opt/homebrew/bin/fortune
 
     # Enable Vim-style key bindings
     fish_vi_key_bindings   

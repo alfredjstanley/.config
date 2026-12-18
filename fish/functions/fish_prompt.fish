@@ -72,8 +72,6 @@ function fish_prompt
         set_color -o green
         echo -n ']'
     
-        # Date
-        _nim_prompt_wrapper $retc '' (date +%T)
 
         # Make it into a two line prompt
         echo
@@ -114,14 +112,12 @@ function fish_prompt
                 set mode $mode(set_color normal)
                 _nim_prompt_wrapper $retc '' $mode
         end
-        # System status: Battery, RAM and Wi-Fi
-        set -l bat (string trim < /sys/class/power_supply/BAT0/capacity) 
-        set -l ram (free | awk '/Mem:/ {printf "%.0f%%", ($2 - $7) / $2 * 100}')
-        set -l wifi (iw dev wlp1s0 link | awk '/signal:/ {print $2; found=1} END {if (!found) print "OFF"}')
-
-        _nim_prompt_wrapper $retc R $ram 
+        # System status: Battery
+        set -l bat (pmset -g batt | awk -F ' ' '/InternalBattery/ {gsub(/%;/, "", $3); print $3}')
         _nim_prompt_wrapper $retc B "$bat%"
-        _nim_prompt_wrapper $retc W $wifi 
+        
+        # Date
+        _nim_prompt_wrapper $retc '' (date +%H:%M)
 
         # New line
         echo
